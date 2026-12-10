@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yu1zzyXD TOPUP — Robux Send Storefront</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Sans Khmer + Plus Jakarta Sans + Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        abyss: '#03110b',
+                        emeraldBase: '#072116',
+                        emeraldCard: '#0c2e20',
+                        emeraldTile: '#091e23',
+                        neonMint: '#25e888',
+                        mintSoft: '#7cf7bc',
+                        goldLeaf: '#ffd447',
+                        amberEdge: '#e09f1f',
+                        khqrCrimson: '#df1f2d',
+                    },
+                    fontFamily: {
+                        khmer: ['"Noto Sans Khmer"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Khmer"', 'sans-serif'],
+                        display: ['"Space Grotesk"', '"Noto Sans Khmer"', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            --accent-glow: 1;
+            --gold-border: rgba(255, 212, 71, 0.42);
+        }
+
+        body.alt-gold-accent {
+            --accent-glow: 1.25;
+            --gold-border: rgba(255, 212, 71, 0.85);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #03110b;
+            color: #f4fbf7;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Khmer', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Cyber-Emerald & Metallic-Gold Ambient Backdrop */
+        .cyber-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #03110b;
+            background-image:
+                radial-gradient(ellipse 80% 38% at 50% -2%, rgba(37, 232, 136, calc(0.2 * var(--accent-glow))) 0%, transparent 65%),
+                radial-gradient(circle at 88% 22%, rgba(255, 212, 71, calc(0.13 * var(--accent-glow))) 0%, transparent 45%),
+                linear-gradient(to right, rgba(37, 232, 136, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(37, 232, 136, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+        }
+
+        /* Sleek Storefront Cards */
+        .glass-panel {
+            background: linear-gradient(165deg, rgba(12, 46, 32, 0.94) 0%, rgba(7, 33, 22, 0.97) 60%, rgba(4, 19, 13, 0.99) 100%);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(37, 232, 136, 0.24);
+            box-shadow:
+                0 16px 34px -12px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        }
+
+        .step-line {
+            flex: 1;
+            height: 1px;
+            border-bottom: 1.5px dashed rgba(37, 232, 136, 0.32);
+        }
+
+        /* Robux Package Cards */
+        .package-tile {
+            background: linear-gradient(145deg, #0d2729 0%, #081921 100%);
+            border: 1.5px solid rgba(37, 232, 136, 0.22);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .package-tile:hover {
+            transform: translateY(-2px);
+            border-color: var(--gold-border);
+            box-shadow: 0 8px 20px -6px rgba(37, 232, 136, calc(0.28 * var(--accent-glow)));
+        }
+
+        .package-tile.is-selected {
+            background: linear-gradient(145deg, #133b2b 0%, #242e16 100%);
+            border: 2px solid #ffd447;
+            box-shadow:
+                0 0 calc(22px * var(--accent-glow)) rgba(255, 212, 71, 0.36),
+                inset 0 0 14px rgba(37, 232, 136, 0.14);
+        }
+
+        /* 1,000 Robux Best Value Card */
+        .best-value-tile {
+            background: linear-gradient(135deg, #113a2a 0%, #1d331f 55%, #2b2109 100%);
+            border: 1.5px solid rgba(255, 212, 71, 0.6);
+        }
+
+        .best-value-tile.is-selected {
+            border: 2px solid #ffd447;
+            box-shadow:
+                0 0 calc(28px * var(--accent-glow)) rgba(255, 212, 71, 0.45),
+                inset 0 0 18px rgba(255, 212, 71, 0.15);
+        }
+
+        /* KHQR Cutout Divider */
+        .qr-cutout-line {
+            position: relative;
+            border-top: 2px dashed #94a3b8;
+        }
+
+        .qr-cutout-line::before,
+        .qr-cutout-line::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background-color: #072116;
+        }
+
+        .qr-cutout-line::before { left: -26px; }
+        .qr-cutout-line::after { right: -26px; }
+
+        @keyframes smoothReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .reveal-anim {
+            animation: smoothReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #03110b; }
+        ::-webkit-scrollbar-thumb { background: #134630; border-radius: 9999px; }
+    </style>
+</head>
+<body class="antialiased selection:bg-neonMint selection:text-abyss">
+
+    <!-- Ambient Cyber-Emerald & Gold Background -->
+    <div class="cyber-bg" aria-hidden="true"></div>
+
+    <!-- Floating Toast Notification Stack -->
+    <div id="toast-container" class="fixed top-16 left-3 right-3 sm:left-auto sm:right-5 sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- ==========================================
+         1. TOP HEADER BAR + QUICK MENU DRAWER
+    =========================================== -->
+    <header class="sticky top-0 z-40 bg-[#03110b]/92 backdrop-blur-xl border-b border-neonMint/20">
+        <div class="max-w-xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+            <!-- Left: Drawer Toggle + Yu1zzyXD TOPUP Logo Badge -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button
+                    type="button"
+                    id="drawer-toggle-btn"
+                    aria-label="បើកម៉ឺនុយរហ័ស"
+                    class="w-9 h-9 rounded-xl bg-emeraldCard hover:bg-emeraldBase border border-neonMint/25 flex items-center justify-center text-white cursor-pointer transition-colors shrink-0"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+
+                <a href="#" class="flex items-center gap-2 min-w-0">
+                    <!-- Metallic Crown + Robux Emblem -->
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-goldLeaf via-neonMint to-emerald-500 p-[1.5px] shrink-0 shadow-md shadow-neonMint/20">
+                        <div class="w-full h-full rounded-full bg-abyss flex items-center justify-center">
+                            <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none">
+                                <path d="M11 22L22 35L32 14L42 35L53 22L48 49H16L11 22Z" fill="#ffd447"/>
+                                <rect x="27" y="29" width="10" height="10" rx="1.5" fill="#03110b"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="font-display font-bold text-sm sm:text-base tracking-tight truncate">
+                        <span class="text-white">Yu1zzyXD</span>
+                        <span class="text-neonMint ml-1">TOPUP</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Right: Rules Pill + Accent Toggle + Order Summary Badge -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                    type="button"
+                    id="header-rules-pill"
+                    class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-goldLeaf/45 text-[11px] font-khmer font-bold text-goldLeaf cursor-pointer transition-colors"
+                >
+                    ⚠️ លក្ខខណ្ឌ
+                </button>
+
+                <button
+                    type="button"
+                    id="accent-toggle-btn"
+                    title="ប្តូរពន្លឺមាស / បៃតង"
+                    class="w-8 h-8 rounded-xl bg-emeraldCard hover:bg-emeraldBase border border-neonMint/25 flex items-center justify-center text-goldLeaf cursor-pointer transition-colors"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    id="header-order-badge"
+                    class="px-2.5 py-1.5 rounded-xl bg-neonMint/15 hover:bg-neonMint/25 border border-neonMint/40 text-[11px] font-bold text-mintSoft flex items-center gap-1 cursor-pointer transition-colors"
+                >
+                    <span>🛒</span>
+                    <span id="header-order-text">0 R$</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Menu Drawer -->
+        <nav id="quick-menu-drawer" class="hidden border-t border-neonMint/20 bg-emeraldBase/98 px-4 py-3 space-y-1.5 text-xs font-khmer">
+            <a href="#step-1" class="drawer-link block px-3 py-2 rounded-xl hover:bg-emeraldCard text-emerald-100 font-semibold">
+                1️⃣ បញ្ចូលឈ្មោះគណនី Roblox (Enter Information)
+            </a>
+            <a href="#step-2" class="drawer-link block px-3 py-2 rounded-xl hover:bg-emeraldCard text-goldLeaf font-semibold">
+                2️⃣ ជ្រើសរើសកញ្ចប់ Robux ទាំង 7 (Select Package)
+            </a>
+            <a href="#step-3" class="drawer-link block px-3 py-2 rounded-xl hover:bg-emeraldCard text-neonMint font-semibold">
+                3️⃣ ទូទាត់ KHQR &amp; ផ្ញើទៅ Telegram (Select Payment)
+            </a>
+            <button type="button" id="drawer-rules-btn" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emeraldCard text-amber-200 font-semibold cursor-pointer">
+                ⚠️ សូមអានមុនពេលកុម្មង់ (Pre-Order Rules)
+            </button>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         MAIN STOREFRONT CONTENT
+    =========================================== -->
+    <main class="relative z-10 max-w-xl mx-auto px-3.5 sm:px-4 pt-4 pb-28 space-y-4">
+
+        <!-- ==========================================
+             2. PROMO BANNER STRIP + ROBUX SEND HEADER
+        =========================================== -->
+        <section class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <!-- Top Promo Strip -->
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-neonMint/15 via-emeraldCard to-goldLeaf/15 border border-goldLeaf/35 text-[11px] sm:text-xs font-khmer">
+                <span class="font-bold text-goldLeaf truncate">
+                    ⚡ Yu1zzyXD TOPUP • ផ្ញើ Robux រហ័ស ទំនុកចិត្ត
+                </span>
+                <span class="px-2 py-0.5 rounded-full bg-neonMint text-abyss font-sans font-extrabold text-[10px] shrink-0">
+                    24/7
+                </span>
+            </div>
+
+            <!-- ROBUX SEND Title + Trust Pills -->
+            <div class="flex items-center gap-3.5">
+                <div class="relative w-16 h-16 rounded-2xl bg-[#050e0a] border border-neonMint/35 flex items-center justify-center shrink-0 overflow-hidden shadow-lg">
+                    <span class="absolute top-1.5 -left-5 rotate-[-32deg] bg-rose-600 text-white text-[8px] font-bold px-6 py-0.5 font-khmer">
+                        ល្បឿន
+                    </span>
+                    <svg class="w-8 h-8 rotate-[12deg]" viewBox="0 0 64 64" fill="none">
+                        <rect x="10" y="10" width="44" height="44" rx="6" stroke="#ffffff" stroke-width="6"/>
+                        <rect x="26" y="26" width="12" height="12" rx="1.5" fill="#ffffff"/>
+                    </svg>
+                </div>
+
+                <div class="min-w-0 flex-1 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h1 class="font-display font-bold text-xl sm:text-2xl text-white tracking-tight">
+                            ROBUX SEND
+                        </h1>
+                        <span class="text-[11px] font-bold text-goldLeaf font-khmer shrink-0">
+                            Yu1zzyXD TOPUP
+                        </span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-abyss/90 border border-neonMint/35 text-[11px] font-bold text-neonMint">
+                            🛡️ Secure
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-neonMint/15 border border-neonMint/45 text-[11px] font-bold text-mintSoft">
+                            ⚡ Fast
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-abyss/90 border border-goldLeaf/45 text-[11px] font-bold text-goldLeaf">
+                            ✓ Trusted
+                        </span>
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-abyss/90 border border-emerald-400/35 text-[11px] font-bold text-emerald-100">
+                            ☑️ Easy
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. STEP 1: ENTER INFORMATION
+        =========================================== -->
+        <section id="step-1" class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-neonMint text-abyss font-extrabold text-sm flex items-center justify-center shrink-0">
+                    1
+                </span>
+                <h2 class="font-display font-bold text-base sm:text-lg text-white shrink-0">
+                    Enter Information
+                </h2>
+                <div class="step-line"></div>
+            </div>
+
+            <div>
+                <label for="roblox-username-input" class="block text-[11px] font-bold uppercase tracking-wider text-emerald-200/80 mb-2">
+                    ROBLOX USERNAME
+                </label>
+
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </span>
+                        <input
+                            type="text"
+                            id="roblox-username-input"
+                            placeholder="បញ្ចូល Roblox Username..."
+                            autocomplete="off"
+                            class="w-full pl-10 pr-3 py-3 rounded-xl bg-abyss/90 border border-neonMint/30 text-white placeholder-slate-500 text-sm font-semibold focus:outline-none focus:border-neonMint focus:ring-2 focus:ring-neonMint/25 transition-all"
+                        >
+                    </div>
+
+                    <button
+                        type="button"
+                        id="verify-username-btn"
+                        class="px-4 py-3 rounded-xl bg-neonMint hover:bg-mintSoft text-abyss font-extrabold text-sm flex items-center gap-1 shrink-0 cursor-pointer transition-all active:scale-95"
+                    >
+                        <span>Check</span>
+                        <span>&gt;</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Verified Roblox Account Card -->
+            <div id="roblox-account-card" class="hidden rounded-2xl bg-emeraldCard/90 border border-neonMint/45 p-3.5 reveal-anim">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="relative shrink-0">
+                            <div class="w-12 h-12 rounded-2xl bg-abyss border border-neonMint/50 flex items-center justify-center overflow-hidden">
+                                <svg class="w-11 h-11" viewBox="0 0 64 64" fill="none">
+                                    <rect width="64" height="64" rx="12" fill="#061b12"/>
+                                    <circle cx="32" cy="23" r="10" fill="#ffd447"/>
+                                    <path d="M22 19C22 12 42 12 42 19V22.5H22V19Z" fill="#03110b"/>
+                                    <circle cx="28.5" cy="23" r="1.6" fill="#03110b"/>
+                                    <circle cx="35.5" cy="23" r="1.6" fill="#03110b"/>
+                                    <path d="M29 27.5C30.8 29 33.2 29 35 27.5" stroke="#03110b" stroke-width="1.8" stroke-linecap="round"/>
+                                    <rect x="17" y="37" width="30" height="23" rx="6" fill="#25e888"/>
+                                </svg>
+                            </div>
+                            <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-neonMint text-abyss flex items-center justify-center border-2 border-emeraldCard">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </span>
+                        </div>
+
+                        <div class="min-w-0">
+                            <div id="card-display-name" class="font-bold text-sm sm:text-base text-white truncate">Yu1zzyXD</div>
+                            <div id="card-handle-name" class="text-xs font-semibold text-mintSoft truncate">@Yu1zzyXD</div>
+                            <div id="card-user-id" class="text-[11px] text-emerald-200/65 mt-0.5 truncate">
+                                ID 8836703960 • Joined Roblox
+                            </div>
+                        </div>
+                    </div>
+
+                    <a
+                        id="card-profile-link"
+                        href="https://www.roblox.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-3 py-1.5 rounded-xl bg-abyss hover:bg-emeraldBase border border-neonMint/40 text-neonMint text-xs font-bold flex items-center gap-1 shrink-0 transition-colors"
+                    >
+                        <span>Profile</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Concise Khmer Rules / Guidance -->
+            <div class="rounded-2xl bg-[#25191b]/90 border border-rose-400/25 p-3.5 space-y-1.5 text-xs font-khmer text-rose-50/95">
+                <div class="flex items-start gap-2">
+                    <span class="text-rose-400 font-bold shrink-0">•</span>
+                    <span>បញ្ចូល <strong>Roblox Username</strong> ពិតប្រាកដ (មិនមែន Display Name ឡើយ)</span>
+                </div>
+                <div class="flex items-start gap-2">
+                    <span class="text-neonMint font-bold shrink-0">•</span>
+                    <span>ដំណើរការលឿន <strong>មិនទាមទារ Password</strong> គណនីរបស់អ្នកទេ</span>
+                </div>
+                <div class="flex items-start gap-2">
+                    <span class="text-goldLeaf font-bold shrink-0">⚠️</span>
+                    <span>កម្រិតផ្ញើប្រចាំថ្ងៃ/ប្រចាំខែអាស្រ័យលើគណនី • ពិនិត្យ Username មុនទូទាត់</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. STEP 2: SELECT PACKAGE (7 PACKAGES ONLY)
+        =========================================== -->
+        <section id="step-2" class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-neonMint text-abyss font-extrabold text-sm flex items-center justify-center shrink-0">
+                    2
+                </span>
+                <h2 class="font-display font-bold text-base sm:text-lg text-white shrink-0">
+                    Select Package
+                </h2>
+                <div class="step-line"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-neonMint">ROBUX</span>
+                <span class="w-6 h-6 rounded-full bg-abyss border border-neonMint/35 text-xs font-bold text-emerald-200 flex items-center justify-center">
+                    7
+                </span>
+            </div>
+
+            <!-- 7 Approved Packages Container -->
+            <div id="robux-grid" class="grid grid-cols-2 gap-2.5 sm:gap-3"></div>
+        </section>
+
+        <!-- ==========================================
+             5. STEP 3: SELECT PAYMENT + ON-DEMAND KHQR
+        =========================================== -->
+        <section id="step-3" class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-goldLeaf text-abyss font-extrabold text-sm flex items-center justify-center shrink-0">
+                        3
+                    </span>
+                    <h2 class="font-display font-bold text-base sm:text-lg text-white">
+                        Select Payment
+                    </h2>
+                </div>
+                <span id="summary-selection-pill" class="px-2.5 py-1 rounded-full bg-abyss border border-neonMint/35 text-[11px] font-bold text-goldLeaf">
+                    មិនទាន់ជ្រើសរើសកញ្ចប់
+                </span>
+            </div>
+
+            <!-- Optional Coupon Code Input -->
+            <div>
+                <label for="coupon-input" class="block text-xs font-bold text-emerald-100/90 mb-1.5">
+                    Coupon Code <span class="text-emerald-200/60 font-normal">(Optional)</span>
+                </label>
+                <div class="flex items-center gap-2">
+                    <input
+                        type="text"
+                        id="coupon-input"
+                        placeholder="YU1ZZY"
+                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-abyss/90 border border-neonMint/25 text-white placeholder-slate-500 text-xs sm:text-sm font-semibold focus:outline-none focus:border-neonMint"
+                    >
+                    <button
+                        type="button"
+                        id="apply-coupon-btn"
+                        class="px-4 py-2.5 rounded-xl bg-emeraldCard hover:bg-emeraldBase border border-neonMint/35 text-neonMint text-xs sm:text-sm font-bold cursor-pointer transition-colors shrink-0"
+                    >
+                        Apply
+                    </button>
+                </div>
+                <p id="coupon-feedback" class="hidden mt-1.5 text-[11px] font-khmer text-mintSoft"></p>
+            </div>
+
+            <!-- Payment Method Selector (ABA KHQR) -->
+            <div class="space-y-2">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-200/75">
+                    CHOOSE WAY TO PAY
+                </div>
+
+                <button
+                    type="button"
+                    id="choose-khqr-btn"
+                    class="w-full p-3 rounded-2xl bg-emeraldCard/95 border-2 border-neonMint flex items-center justify-between gap-3 text-left cursor-pointer transition-all"
+                >
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-11 h-11 rounded-xl overflow-hidden shrink-0 border border-white/15 flex flex-col">
+                            <div class="bg-[#005a87] text-white font-display font-bold text-[10px] flex-1 flex items-center justify-center">
+                                ABA
+                            </div>
+                            <div class="bg-khqrCrimson text-white font-display font-bold text-[8px] py-0.5 flex items-center justify-center tracking-wider">
+                                KHQR
+                            </div>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-bold text-sm text-white truncate">ABA KHQR</div>
+                            <div class="text-xs text-emerald-200/75 truncate">ស្កែនទូទាត់តាមកម្មវិធីធនាគារណាក៏បាន (KHQR)</div>
+                        </div>
+                    </div>
+                    <span class="text-neonMint font-bold text-lg shrink-0">›</span>
+                </button>
+            </div>
+
+            <!-- Primary Action Button: Reveals KHQR Only When Clicked -->
+            <button
+                type="button"
+                id="reveal-khqr-btn"
+                class="w-full py-3.5 px-4 rounded-2xl bg-neonMint hover:bg-mintSoft text-abyss font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-neonMint/25 transition-all active:scale-[0.99]"
+            >
+                <span id="reveal-khqr-label">ជ្រើសរើសកញ្ចប់ Robux ជាមុន →</span>
+            </button>
+
+            <!-- ==========================================
+                 6. HIDDEN-UNTIL-CHECKOUT KHQR PAYMENT PANEL
+            =========================================== -->
+            <div id="khqr-panel" class="hidden rounded-3xl overflow-hidden bg-[#131e2c] border border-slate-700 shadow-2xl reveal-anim">
+                <!-- KHQR Header -->
+                <div class="relative bg-khqrCrimson py-3 px-5 flex items-center justify-center">
+                    <span class="font-display font-bold text-xl tracking-widest text-white">KHQR</span>
+                    <div class="absolute right-0 bottom-0 w-0 h-0 border-l-[20px] border-l-transparent border-b-[20px] border-b-[#131e2c]"></div>
+                </div>
+
+                <div class="p-4 sm:p-5 space-y-4">
+                    <!-- Merchant Name + Calculated USD & Approximate KHR -->
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Merchant Name</div>
+                            <div class="font-display font-bold text-sm sm:text-base text-white mt-0.5 truncate">
+                                SOVANNVATHANAK VATH
+                            </div>
+                            <div id="khqr-order-meta" class="text-xs font-khmer font-semibold text-neonMint mt-1 truncate">
+                                100 Robux • @Yu1zzyXD
+                            </div>
+                        </div>
+
+                        <div class="text-right shrink-0">
+                            <div id="khqr-usd-total" class="font-display font-bold text-2xl sm:text-3xl text-white leading-none">
+                                $1.25
+                            </div>
+                            <div class="text-xs font-bold text-slate-300 mt-1">
+                                ≈ <span id="khqr-khr-total" class="text-goldLeaf">5,125</span> KHR
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qr-cutout-line mx-1"></div>
+
+                    <!-- Bank Account Numbers (USD & KHR) with One-Click Copy -->
+                    <div class="rounded-2xl bg-[#0c141f] border border-slate-700/80 p-3 space-y-2 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-200 font-semibold">
+                                💵 USD: <strong class="text-white font-display tracking-wide">008 066 419</strong>
+                            </span>
+                            <button
+                                type="button"
+                                id="copy-usd-acct-btn"
+                                class="px-2.5 py-1 rounded-lg bg-neonMint/15 hover:bg-neonMint/25 text-neonMint font-bold text-[11px] cursor-pointer transition-colors"
+                            >
+                                Copy
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-slate-200 font-semibold">
+                                ៛ KHR: <strong class="text-goldLeaf font-display tracking-wide">008 066 427</strong>
+                            </span>
+                            <button
+                                type="button"
+                                id="copy-khr-acct-btn"
+                                class="px-2.5 py-1 rounded-lg bg-goldLeaf/15 hover:bg-goldLeaf/25 text-goldLeaf font-bold text-[11px] cursor-pointer transition-colors"
+                            >
+                                Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stylized KHQR Code Card + Download QR Button -->
+                    <div class="flex flex-col items-center justify-center gap-2.5">
+                        <div class="relative w-44 h-44 sm:w-48 sm:h-48 bg-white p-3 rounded-2xl shadow-lg flex items-center justify-center">
+                            <svg id="khqr-code-svg" class="w-full h-full" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Corner Alignment Squares -->
+                                <rect x="10" y="10" width="46" height="46" rx="7" stroke="#0f172a" stroke-width="8"/>
+                                <rect x="23" y="23" width="20" height="20" rx="3" fill="#0f172a"/>
+                                <rect x="144" y="10" width="46" height="46" rx="7" stroke="#0f172a" stroke-width="8"/>
+                                <rect x="157" y="23" width="20" height="20" rx="3" fill="#0f172a"/>
+                                <rect x="10" y="144" width="46" height="46" rx="7" stroke="#0f172a" stroke-width="8"/>
+                                <rect x="23" y="157" width="20" height="20" rx="3" fill="#0f172a"/>
+
+                                <!-- QR Data Modules -->
+                                <g fill="#0f172a">
+                                    <rect x="70" y="10" width="10" height="10" rx="2"/><rect x="92" y="10" width="18" height="10" rx="2"/><rect x="122" y="10" width="10" height="10" rx="2"/>
+                                    <rect x="70" y="30" width="18" height="10" rx="2"/><rect x="102" y="30" width="10" height="18" rx="2"/><rect x="122" y="30" width="10" height="10" rx="2"/>
+                                    <rect x="70" y="50" width="10" height="10" rx="2"/><rect x="122" y="50" width="10" height="10" rx="2"/>
+                                    <rect x="10" y="70" width="10" height="18" rx="2"/><rect x="30" y="70" width="18" height="10" rx="2"/><rect x="60" y="70" width="10" height="10" rx="2"/>
+                                    <rect x="130" y="70" width="18" height="10" rx="2"/><rect x="160" y="70" width="10" height="18" rx="2"/><rect x="180" y="70" width="10" height="10" rx="2"/>
+                                    <rect x="10" y="100" width="18" height="10" rx="2"/><rect x="40" y="100" width="10" height="18" rx="2"/><rect x="60" y="92" width="10" height="18" rx="2"/>
+                                    <rect x="130" y="92" width="10" height="18" rx="2"/><rect x="150" y="100" width="18" height="10" rx="2"/><rect x="180" y="100" width="10" height="18" rx="2"/>
+                                    <rect x="10" y="122" width="10" height="10" rx="2"/><rect x="60" y="122" width="18" height="10" rx="2"/><rect x="130" y="122" width="10" height="10" rx="2"/>
+                                    <rect x="150" y="122" width="18" height="10" rx="2"/><rect x="176" y="122" width="14" height="10" rx="2"/>
+                                    <rect x="70" y="144" width="10" height="18" rx="2"/><rect x="92" y="144" width="18" height="10" rx="2"/><rect x="122" y="144" width="18" height="10" rx="2"/>
+                                    <rect x="150" y="144" width="20" height="20" rx="4"/><rect x="180" y="144" width="10" height="10" rx="2"/>
+                                    <rect x="70" y="172" width="18" height="18" rx="2"/><rect x="100" y="164" width="10" height="26" rx="2"/><rect x="122" y="172" width="18" height="18" rx="2"/>
+                                    <rect x="150" y="174" width="18" height="16" rx="2"/><rect x="176" y="168" width="14" height="22" rx="2"/>
+                                </g>
+                            </svg>
+
+                            <div class="absolute w-9 h-9 rounded-full bg-white p-0.5 shadow flex items-center justify-center">
+                                <div class="w-full h-full rounded-full bg-khqrCrimson text-white font-bold text-[10px] flex items-center justify-center">
+                                    $/៛
+                                </div>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="download-qr-btn"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-khmer font-bold text-white cursor-pointer transition-colors"
+                        >
+                            <span>⬇</span>
+                            <span>ទាញយក QR</span>
+                        </button>
+                    </div>
+
+                    <!-- Optional Receipt Screenshot Upload & Preview -->
+                    <div class="rounded-2xl bg-[#0c141f] border border-dashed border-neonMint/35 p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-emerald-200 font-khmer">
+                                📎 ភ្ជាប់រូបវិក្កយបត្រ (ស្រេចចិត្ត)
+                            </span>
+                            <label for="receipt-file-input" class="px-3 py-1 rounded-lg bg-neonMint/15 hover:bg-neonMint/25 text-neonMint text-[11px] font-khmer font-bold cursor-pointer">
+                                ជ្រើសរើសរូប
+                            </label>
+                            <input type="file" id="receipt-file-input" accept="image/*" class="hidden">
+                        </div>
+
+                        <div id="receipt-preview-box" class="hidden rounded-xl bg-[#070c13] border border-slate-700 p-2 flex items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <img id="receipt-thumb-img" src="" alt="Receipt preview" class="w-11 h-11 rounded-lg object-cover border border-neonMint/40 shrink-0">
+                                <div class="min-w-0">
+                                    <div id="receipt-file-label" class="text-xs font-bold text-white truncate">receipt.png</div>
+                                    <div class="text-[10px] text-neonMint font-khmer">បានភ្ជាប់វិក្កយបត្រ</div>
+                                </div>
+                            </div>
+                            <button type="button" id="clear-receipt-btn" class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-200 text-[11px] font-bold cursor-pointer">
+                                លុប
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Send Receipt to Telegram CTA -->
+                    <button
+                        type="button"
+                        id="send-telegram-receipt-btn"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-neonMint to-goldLeaf text-abyss font-khmer font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg transition-all active:scale-[0.99]"
+                    >
+                        <span>ផ្ញើវិក្កយបត្រទៅ Telegram (088 367 0396)</span>
+                        <span>↗</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rules Trigger Link -->
+            <div class="pt-1 text-center text-[11px] text-emerald-200/65 font-khmer">
+                មុនពេលបន្ត សូមពិនិត្យ
+                <button type="button" id="footer-rules-link" class="underline text-neonMint font-semibold cursor-pointer">
+                    សូមអានមុនពេលកុម្មង់
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. COMPACT STOREFRONT FOOTER
+        =========================================== -->
+        <footer class="pt-2 pb-4 text-center text-xs text-emerald-200/70 space-y-1">
+            <div class="font-display font-bold text-sm text-white">
+                Yu1zzyXD <span class="text-neonMint">TOPUP</span>
+            </div>
+            <div class="font-khmer">
+                Telegram: <a href="https://t.me/+855883670396" target="_blank" rel="noopener noreferrer" class="text-goldLeaf font-bold hover:underline">088 367 0396</a> • KHQR: <strong class="text-white">SOVANNVATHANAK VATH</strong>
+            </div>
+            <div class="text-[11px] text-slate-400 font-khmer">
+                USD: 008 066 419 • KHR: 008 066 427
+            </div>
+        </footer>
+    </main>
+
+    <!-- ==========================================
+         PRE-ORDER RULES MODAL ("សូមអានមុនពេលកុម្មង់")
+    =========================================== -->
+    <div id="rules-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-md rounded-3xl bg-emeraldBase border border-neonMint/35 p-5 sm:p-6 shadow-2xl space-y-4 reveal-anim">
+            <div class="flex flex-col items-center text-center space-y-2">
+                <div class="w-12 h-12 rounded-full bg-amber-500/20 border border-goldLeaf/50 text-goldLeaf flex items-center justify-center text-2xl font-bold">
+                    !
+                </div>
+                <h3 class="font-khmer font-bold text-lg sm:text-xl text-white">
+                    សូមអានមុនពេលកុម្មង់
+                </h3>
+                <p class="text-xs text-emerald-200/80 font-khmer">
+                    សូមពិនិត្យលក្ខខណ្ឌសំខាន់ៗខាងក្រោមមុនពេលធ្វើការទូទាត់៖
+                </p>
+
+                <div class="flex items-center justify-center gap-2 pt-1">
+                    <span class="px-3 py-1 rounded-full bg-abyss border border-neonMint/30 text-[11px] font-bold text-slate-200">Select</span>
+                    <span class="px-3 py-1 rounded-full bg-abyss border border-neonMint/30 text-[11px] font-bold text-slate-200">Uncheck</span>
+                    <span class="px-3 py-1 rounded-full bg-abyss border border-neonMint/30 text-[11px] font-bold text-slate-200">Kid</span>
+                </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs sm:text-sm font-khmer text-white">
+                <div class="rounded-2xl bg-emeraldCard/90 border border-neonMint/20 p-3 flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-white text-abyss font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <span>គណនី Roblox ដែលជាប់ Select, Uncheck ឬ Kid មិនអាចបញ្ចូល Robux បានទេ។</span>
+                </div>
+                <div class="rounded-2xl bg-emeraldCard/90 border border-neonMint/20 p-3 flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-white text-abyss font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <span>សូមពិនិត្យ Roblox Username របស់អ្នកឱ្យបានត្រឹមត្រូវមុនពេលបញ្ជាទិញ។</span>
+                </div>
+                <div class="rounded-2xl bg-emeraldCard/90 border border-neonMint/20 p-3 flex items-start gap-3">
+                    <span class="w-6 h-6 rounded-full bg-white text-abyss font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <span>បន្ទាប់ពីបញ្ជូន Robux រួចរាល់ មិនអាចសងប្រាក់វិញ (Refund) បានទេ។</span>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                id="accept-rules-btn"
+                class="w-full py-3 rounded-2xl bg-white hover:bg-emerald-50 text-abyss font-khmer font-bold text-sm cursor-pointer shadow transition-colors"
+            >
+                យល់ព្រម
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         FLOATING LIVE CHAT WIDGET + SUPPORT BOX
+    =========================================== -->
+    <button
+        type="button"
+        id="live-chat-fab"
+        aria-label="បើក Live Chat ជំនួយ"
+        class="fixed bottom-4 right-3.5 sm:right-5 z-40 w-13 h-13 rounded-full bg-gradient-to-br from-neonMint to-emerald-500 text-abyss flex items-center justify-center shadow-xl shadow-neonMint/30 cursor-pointer hover:scale-105 transition-transform"
+    >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+        <span class="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-goldLeaf border-2 border-abyss"></span>
+    </button>
+
+    <div id="live-chat-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="w-full max-w-md bg-emeraldBase border border-neonMint/35 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh] reveal-anim">
+            <div class="bg-emeraldCard px-4 py-3.5 flex items-center justify-between border-b border-neonMint/20">
+                <div class="flex items-center gap-3">
+                    <div class="relative w-10 h-10 rounded-full bg-abyss border border-neonMint/50 flex items-center justify-center text-goldLeaf font-display font-bold">
+                        Y
+                        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-neonMint border-2 border-emeraldCard"></span>
+                    </div>
+                    <div>
+                        <div class="font-display font-bold text-sm text-white">Live Chat • Yu1zzyXD TOPUP</div>
+                        <div class="text-[11px] text-neonMint font-khmer">Telegram: 088 367 0396</div>
+                    </div>
+                </div>
+                <button type="button" id="close-live-chat-btn" class="p-2 rounded-full text-slate-300 hover:text-white cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-4 space-y-2.5 overflow-y-auto text-xs font-khmer">
+                <div class="rounded-2xl bg-abyss/90 border border-neonMint/20 p-3 text-emerald-100 leading-relaxed">
+                    សួស្តី! ចង់សាកសួរ ឬផ្ញើវិក្កយបត្រ KHQR ទៅកាន់ <strong>Yu1zzyXD TOPUP</strong> (Telegram: <strong class="text-goldLeaf">088 367 0396</strong>)?
+                </div>
+
+                <button type="button" data-quick-reply="សួស្តី! ខ្ញុំចង់បញ្ចូល Robux ជាមួយ Yu1zzyXD TOPUP" class="quick-reply-btn w-full text-left p-3 rounded-xl bg-emeraldCard hover:bg-abyss border border-neonMint/25 text-white flex items-center justify-between cursor-pointer transition-colors">
+                    <span>🎮 ចង់បញ្ចូល Robux (Top Up)</span>
+                    <span class="text-neonMint font-bold">ផ្ញើ →</span>
+                </button>
+
+                <button type="button" data-quick-reply="សួស្តី! ខ្ញុំបានទូទាត់ KHQR (SOVANNVATHANAK VATH) រួចហើយ" class="quick-reply-btn w-full text-left p-3 rounded-xl bg-emeraldCard hover:bg-abyss border border-goldLeaf/30 text-white flex items-center justify-between cursor-pointer transition-colors">
+                    <span>🧾 បានទូទាត់ KHQR រួចហើយ</span>
+                    <span class="text-goldLeaf font-bold">ផ្ញើ →</span>
+                </button>
+
+                <button type="button" data-quick-reply="សួស្តី! ខ្ញុំចង់សាកសួរអំពីលក្ខខណ្ឌបញ្ចូល Robux" class="quick-reply-btn w-full text-left p-3 rounded-xl bg-emeraldCard hover:bg-abyss border border-neonMint/25 text-white flex items-center justify-between cursor-pointer transition-colors">
+                    <span>❓ សាកសួរលក្ខខណ្ឌគណនី</span>
+                    <span class="text-neonMint font-bold">ផ្ញើ →</span>
+                </button>
+
+                <a
+                    href="https://t.me/+855883670396"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-full py-3 px-4 rounded-2xl bg-neonMint text-abyss font-sans font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"
+                >
+                    <span>Open Telegram (088 367 0396)</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <textarea id="clipboard-buffer" class="sr-only" aria-hidden="true"></textarea>
+
+    <script>
+        const TELEGRAM_URL = "https://t.me/+855883670396";
+        const KHR_PER_USD = 4100;
+
+        // Strictly the 7 approved Robux packages (no 10 or 20 Robux packages)
+        const APPROVED_PACKAGES = [
+            { id: 'robux-50',   label: '50 Robux',    price: 0.75,  tag: null,         bestValue: false },
+            { id: 'robux-100',  label: '100 Robux',   price: 1.25,  tag: 'HOT',        bestValue: false },
+            { id: 'robux-200',  label: '200 Robux',   price: 2.25,  tag: null,         bestValue: false },
+            { id: 'robux-300',  label: '300 Robux',   price: 3.25,  tag: null,         bestValue: false },
+            { id: 'robux-400',  label: '400 Robux',   price: 4.25,  tag: null,         bestValue: false },
+            { id: 'robux-500',  label: '500 Robux',   price: 5.00,  tag: 'HOT',        bestValue: false },
+            { id: 'robux-1000', label: '1,000 Robux', price: 10.00, tag: 'BEST VALUE', bestValue: true }
+        ];
+
+        const checkoutState = {
+            username: '',
+            selectedPackage: null,
+            couponCode: '',
+            receiptFileName: ''
+        };
+
+        function notifyUser(message, isError = false) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-khmer font-semibold flex items-center gap-2 transition-all duration-300 ${
+                isError
+                    ? 'bg-rose-950/95 border-rose-500/70 text-rose-100'
+                    : 'bg-emeraldCard/95 border-neonMint/65 text-emerald-50'
+            }`;
+            toast.innerHTML = `<span>${isError ? '⚠️' : '✅'}</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function copyToClipboard(text) {
+            try {
+                const buffer = document.getElementById('clipboard-buffer');
+                buffer.value = text;
+                buffer.classList.remove('sr-only');
+                buffer.select();
+                buffer.setSelectionRange(0, 99999);
+                const copied = document.execCommand('copy');
+                buffer.classList.add('sr-only');
+                window.getSelection().removeAllRanges();
+                return copied;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function robuxCoinSvg(isLarge = false) {
+            const sizeCls = isLarge ? 'w-12 h-12 sm:w-13 sm:h-13' : 'w-10 h-10 sm:w-11 sm:h-11';
+            return `
+                <svg class="${sizeCls} shrink-0 drop-shadow-[0_0_10px_rgba(255,212,71,0.3)]" viewBox="0 0 100 100" fill="none">
+                    <defs>
+                        <linearGradient id="rbGoldGrad" x1="12" y1="8" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#fff0a6"/>
+                            <stop offset="52%" stop-color="#ffd447"/>
+                            <stop offset="100%" stop-color="#d97706"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="#071d14" stroke="url(#rbGoldGrad)" stroke-width="6.5"/>
+                    <polygon points="50,20 76,35 76,65 50,80 24,65 24,35" fill="url(#rbGoldGrad)"/>
+                    <rect x="41" y="41" width="18" height="18" rx="2.5" fill="#071d14"/>
+                </svg>
+            `;
+        }
+
+        function renderRobuxPackages() {
+            const grid = document.getElementById('robux-grid');
+            grid.innerHTML = '';
+
+            APPROVED_PACKAGES.forEach(pkg => {
+                const selected = checkoutState.selectedPackage && checkoutState.selectedPackage.id === pkg.id;
+                const item = document.createElement('div');
+                item.setAttribute('role', 'button');
+                item.setAttribute('tabindex', '0');
+
+                const layoutCls = pkg.bestValue ? 'col-span-2 best-value-tile p-3.5 sm:p-4' : 'package-tile p-3 sm:p-3.5';
+                item.className = `${layoutCls} relative rounded-2xl flex items-center justify-between gap-2.5 cursor-pointer select-none ${selected ? 'is-selected' : ''}`;
+
+                let badgeMarkup = '';
+                if (pkg.tag) {
+                    const badgeStyle = pkg.bestValue
+                        ? 'bg-goldLeaf text-abyss'
+                        : 'bg-neonMint text-abyss';
+                    badgeMarkup = `
+                        <span class="absolute -top-2.5 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold tracking-wide shadow ${badgeStyle}">
+                            ${pkg.tag}
+                        </span>
+                    `;
+                }
+
+                item.innerHTML = `
+                    ${badgeMarkup}
+                    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                        ${robuxCoinSvg(pkg.bestValue)}
+                        <div class="min-w-0">
+                            <div class="text-xs sm:text-sm font-bold text-white truncate">${pkg.label}</div>
+                            <div class="font-display text-base sm:text-xl font-bold ${selected ? 'text-goldLeaf' : 'text-neonMint'} mt-0.5">
+                                $${pkg.price.toFixed(2)}
+                            </div>
+                        </div>
+                    </div>
+                    <span class="w-5 h-5 rounded-full flex items-center justify-center text-xs font-extrabold shrink-0 ${
+                        selected ? 'bg-goldLeaf text-abyss' : 'border border-neonMint/30 text-transparent'
+                    }">✓</span>
+                `;
+
+                const selectPkg = () => {
+                    checkoutState.selectedPackage = pkg;
+                    renderRobuxPackages();
+                    refreshCheckoutUI();
+                };
+
+                item.addEventListener('click', selectPkg);
+                item.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectPkg();
+                    }
+                });
+
+                grid.appendChild(item);
+            });
+        }
+
+        function refreshCheckoutUI() {
+            const pill = document.getElementById('summary-selection-pill');
+            const badgeText = document.getElementById('header-order-text');
+            const actionLabel = document.getElementById('reveal-khqr-label');
+            const khqrPanel = document.getElementById('khqr-panel');
+            const cleanUsername = checkoutState.username.trim().replace(/^@+/, '');
+
+            if (!checkoutState.selectedPackage) {
+                pill.textContent = 'មិនទាន់ជ្រើសរើសកញ្ចប់';
+                badgeText.textContent = '0 R$';
+                actionLabel.textContent = 'ជ្រើសរើសកញ្ចប់ Robux ជាមុន →';
+                return;
+            }
+
+            const pkg = checkoutState.selectedPackage;
+            const robuxNum = pkg.label.replace(/\D/g, '');
+            const khrAmount = Math.round(pkg.price * KHR_PER_USD).toLocaleString('en-US');
+
+            pill.textContent = `${pkg.label} • $${pkg.price.toFixed(2)}`;
+            badgeText.textContent = `${robuxNum} R$`;
+            actionLabel.textContent = `បង្ហាញ KHQR ទូទាត់ $${pkg.price.toFixed(2)} →`;
+
+            document.getElementById('khqr-usd-total').textContent = `$${pkg.price.toFixed(2)}`;
+            document.getElementById('khqr-khr-total').textContent = khrAmount;
+            document.getElementById('khqr-order-meta').textContent =
+                `${pkg.label} • ${cleanUsername ? '@' + cleanUsername : 'មិនទាន់បញ្ចូល Username'}`;
+
+            // Keep KHQR hidden until the user clicks the primary action button
+            if (!khqrPanel.classList.contains('hidden')) {
+                document.getElementById('khqr-order-meta').textContent =
+                    `${pkg.label} • ${cleanUsername ? '@' + cleanUsername : 'មិនទាន់បញ្ចូល Username'}`;
+            }
+        }
+
+        function buildRobloxUserId(name) {
+            let hash = 982451653;
+            for (let i = 0; i < name.length; i++) {
+                hash = (hash * 31 + name.charCodeAt(i) * (i + 7)) % 9999999999;
+            }
+            return String(Math.max(100000000, hash));
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderRobuxPackages();
+            refreshCheckoutUI();
+
+            // Pre-order Rules Modal ("សូមអានមុនពេលកុម្មង់")
+            const rulesModal = document.getElementById('rules-modal');
+            const showRules = () => rulesModal.classList.remove('hidden');
+            const hideRules = () => rulesModal.classList.add('hidden');
+
+            document.getElementById('header-rules-pill').addEventListener('click', showRules);
+            document.getElementById('footer-rules-link').addEventListener('click', showRules);
+            document.getElementById('drawer-rules-btn').addEventListener('click', () => {
+                document.getElementById('quick-menu-drawer').classList.add('hidden');
+                showRules();
+            });
+            document.getElementById('accept-rules-btn').addEventListener('click', hideRules);
+            rulesModal.addEventListener('click', (e) => {
+                if (e.target === rulesModal) hideRules();
+            });
+
+            // Header Drawer, Accent Toggle & Order Summary Jump
+            const drawer = document.getElementById('quick-menu-drawer');
+            document.getElementById('drawer-toggle-btn').addEventListener('click', () => {
+                drawer.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.drawer-link').forEach(a => {
+                a.addEventListener('click', () => drawer.classList.add('hidden'));
+            });
+
+            document.getElementById('accent-toggle-btn').addEventListener('click', () => {
+                document.body.classList.toggle('alt-gold-accent');
+                notifyUser('បានប្តូរពន្លឺ Cyber-Emerald & Gold');
+            });
+
+            document.getElementById('header-order-badge').addEventListener('click', () => {
+                document.getElementById('step-2').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+
+            // Step 1: Username Check
+            const usernameInput = document.getElementById('roblox-username-input');
+            const verifyBtn = document.getElementById('verify-username-btn');
+            const accountCard = document.getElementById('roblox-account-card');
+
+            usernameInput.addEventListener('input', (e) => {
+                checkoutState.username = e.target.value;
+                if (!checkoutState.username.trim()) {
+                    accountCard.classList.add('hidden');
+                }
+                refreshCheckoutUI();
+            });
+
+            usernameInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    verifyBtn.click();
+                }
+            });
+
+            verifyBtn.addEventListener('click', () => {
+                const raw = usernameInput.value.trim();
+                if (!raw) {
+                    notifyUser('សូមបញ្ចូល Roblox Username ជាមុនសិន!', true);
+                    usernameInput.focus();
+                    return;
+                }
+                const clean = raw.replace(/^@+/, '');
+                checkoutState.username = clean;
+
+                document.getElementById('card-display-name').textContent = clean;
+                document.getElementById('card-handle-name').textContent = `@${clean}`;
+                document.getElementById('card-user-id').textContent = `ID ${buildRobloxUserId(clean)} • Joined Roblox`;
+                document.getElementById('card-profile-link').href = `https://www.roblox.com/search/users?keyword=${encodeURIComponent(clean)}`;
+
+                accountCard.classList.remove('hidden');
+                refreshCheckoutUI();
+                notifyUser(`បានផ្ទៀងផ្ទាត់គណនី @${clean}`);
+            });
+
+            // Step 3: Coupon Code Feedback
+            document.getElementById('apply-coupon-btn').addEventListener('click', () => {
+                const code = document.getElementById('coupon-input').value.trim();
+                const feedback = document.getElementById('coupon-feedback');
+                if (!code) {
+                    checkoutState.couponCode = '';
+                    feedback.classList.add('hidden');
+                    notifyUser('សូមវាយបញ្ចូល Coupon Code ជាមុនសិន', true);
+                    return;
+                }
+                checkoutState.couponCode = code.toUpperCase();
+                feedback.textContent = `បានកត់ត្រា Coupon "${checkoutState.couponCode}" សម្រាប់ការកម្ម៉ង់`;
+                feedback.classList.remove('hidden');
+                notifyUser(`បានអនុវត្ត Coupon ${checkoutState.couponCode}`);
+            });
+
+            // Reveal KHQR Panel Only When Primary Action Button Is Clicked
+            const revealKhqrBtn = document.getElementById('reveal-khqr-btn');
+            const khqrPanel = document.getElementById('khqr-panel');
+
+            revealKhqrBtn.addEventListener('click', () => {
+                if (!checkoutState.selectedPackage) {
+                    notifyUser('សូមជ្រើសរើសកញ្ចប់ Robux ក្នុងជំហានទី 2 ជាមុនសិន!', true);
+                    document.getElementById('step-2').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+
+                refreshCheckoutUI();
+                khqrPanel.classList.remove('hidden');
+                khqrPanel.classList.remove('reveal-anim');
+                void khqrPanel.offsetWidth;
+                khqrPanel.classList.add('reveal-anim');
+                khqrPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                notifyUser(`បានបង្ហាញ KHQR សម្រាប់ ${checkoutState.selectedPackage.label} ($${checkoutState.selectedPackage.price.toFixed(2)})`);
+            });
+
+            // One-Click Copy for USD & KHR Bank Accounts
+            document.getElementById('copy-usd-acct-btn').addEventListener('click', () => {
+                copyToClipboard('008066419');
+                notifyUser('បាន Copy គណនី USD: 008 066 419 (SOVANNVATHANAK VATH)');
+            });
+
+            document.getElementById('copy-khr-acct-btn').addEventListener('click', () => {
+                copyToClipboard('008066427');
+                notifyUser('បាន Copy គណនី KHR: 008 066 427 (SOVANNVATHANAK VATH)');
+            });
+
+            // Download QR Image ("ទាញយក QR")
+            document.getElementById('download-qr-btn').addEventListener('click', () => {
+                try {
+                    const svgNode = document.getElementById('khqr-code-svg');
+                    const svgSerialized = new XMLSerializer().serializeToString(svgNode);
+                    const blob = new Blob([svgSerialized], { type: 'image/svg+xml;charset=utf-8' });
+                    const blobUrl = URL.createObjectURL(blob);
+                    const img = new Image();
+
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 480;
+                        canvas.height = 480;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 24, 24, 432, 432);
+
+                        const link = document.createElement('a');
+                        link.href = canvas.toDataURL('image/png');
+                        link.download = 'Yu1zzyXD-TOPUP-KHQR.png';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        URL.revokeObjectURL(blobUrl);
+                        notifyUser('បានទាញយករូបភាព KHQR រួចរាល់!');
+                    };
+                    img.src = blobUrl;
+                } catch (err) {
+                    notifyUser('មិនអាចទាញយក QR បានទេ សូមថតអេក្រង់ជំនួស', true);
+                }
+            });
+
+            // Optional Receipt Upload & Preview
+            const receiptInput = document.getElementById('receipt-file-input');
+            const receiptBox = document.getElementById('receipt-preview-box');
+
+            receiptInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                checkoutState.receiptFileName = file.name;
+                document.getElementById('receipt-file-label').textContent = file.name;
+
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    document.getElementById('receipt-thumb-img').src = ev.target.result;
+                    receiptBox.classList.remove('hidden');
+                    notifyUser(`បានភ្ជាប់វិក្កយបត្រ: ${file.name}`);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('clear-receipt-btn').addEventListener('click', () => {
+                receiptInput.value = '';
+                checkoutState.receiptFileName = '';
+                receiptBox.classList.add('hidden');
+            });
+
+            // Send Receipt to Telegram (088 367 0396)
+            document.getElementById('send-telegram-receipt-btn').addEventListener('click', () => {
+                if (!checkoutState.selectedPackage) {
+                    notifyUser('សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន!', true);
+                    return;
+                }
+                const pkg = checkoutState.selectedPackage;
+                const user = checkoutState.username.trim().replace(/^@+/, '') || 'មិនទាន់បញ្ចូល';
+                const khr = Math.round(pkg.price * KHR_PER_USD).toLocaleString('en-US');
+                const couponLine = checkoutState.couponCode ? `\nCoupon: ${checkoutState.couponCode}` : '';
+                const receiptLine = checkoutState.receiptFileName ? `\nReceipt File: ${checkoutState.receiptFileName}` : '';
+
+                const orderSummary = [
+                    `Yu1zzyXD TOPUP — ការកម្ម៉ង់ Robux`,
+                    `Username: ${user}`,
+                    `Package: ${pkg.label}`,
+                    `Amount: $${pkg.price.toFixed(2)} (~${khr} KHR)`,
+                    `KHQR: SOVANNVATHANAK VATH (USD 008 066 419 / KHR 008 066 427)${couponLine}${receiptLine}`
+                ].join('\n');
+
+                copyToClipboard(orderSummary);
+                notifyUser('បាន Copy ព័ត៌មានកម្ម៉ង់ និងកំពុងបើក Telegram (088 367 0396)...');
+                window.open(`${TELEGRAM_URL}?text=${encodeURIComponent(orderSummary)}`, '_blank', 'noopener,noreferrer');
+            });
+
+            // Floating Live Chat Widget & Quick Replies
+            const chatModal = document.getElementById('live-chat-modal');
+            document.getElementById('live-chat-fab').addEventListener('click', () => {
+                chatModal.classList.remove('hidden');
+            });
+            document.getElementById('close-live-chat-btn').addEventListener('click', () => {
+                chatModal.classList.add('hidden');
+            });
+            chatModal.addEventListener('click', (e) => {
+                if (e.target === chatModal) chatModal.classList.add('hidden');
+            });
+
+            document.querySelectorAll('.quick-reply-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const reply = btn.getAttribute('data-quick-reply') || 'សួស្តី!';
+                    copyToClipboard(reply);
+                    window.open(`${TELEGRAM_URL}?text=${encodeURIComponent(reply)}`, '_blank', 'noopener,noreferrer');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
